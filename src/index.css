@@ -5,7 +5,9 @@
   --peach: #ffe6cc;
   --sage: #cfe3c4;
   --ink: #2b2420;
-  --ink-soft: #5c514a;
+  --ink-soft: #423934;
+  --sky-high: #a8d8f8;
+  --sky-low: #e3f3ff;
   --radius: 28px;
   --shadow: 0 18px 40px -20px rgba(120, 80, 20, 0.35);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -13,7 +15,6 @@
   font-family: 'Nunito', system-ui, sans-serif;
   line-height: 1.65;
   color: var(--ink);
-  background: var(--cream);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,9 +36,28 @@ html {
 
 body {
   margin: 0;
-  /* soft honeycomb texture */
-  background-image: radial-gradient(circle at 1px 1px, rgba(233, 169, 23, 0.12) 1.5px, transparent 0);
-  background-size: 28px 28px;
+}
+
+/* ---------- Sky (fixed behind the page; clouds drift with scroll via --p in App.tsx) ---------- */
+html {
+  background: var(--sky-low);
+}
+.sky {
+  --p: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(var(--sky-high), var(--sky-low));
+}
+.cloud {
+  position: absolute;
+  fill: #fff;
+  opacity: 0.9;
+  filter: drop-shadow(0 10px 14px rgba(70, 130, 180, 0.18));
+  transform: translate3d(calc(var(--p) * var(--dx) * 1vw), calc(var(--p) * var(--dy) * 1vh), 0);
+  will-change: transform;
 }
 
 h1,
@@ -63,9 +83,14 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--honey-deep);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 8px;
+}
+
+/* Anchor jumps land below the sticky header. */
+[id] {
+  scroll-margin-top: 7.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
