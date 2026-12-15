@@ -330,38 +330,36 @@ function App() {
             <h2>Kom gezellig kennismaken</h2>
             <p>We vertellen u graag meer over Bizzy Bees. Neem contact op of kom eens langs.</p>
             <ul className="contact-list">
-              <li><span aria-hidden="true">📍</span>{ADDRESS}</li>
+              <li>
+                <span aria-hidden="true">📍</span>
+                <div>
+                  {ADDRESS}
+                  <div className="map-links">
+                    <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`} target="_blank" rel="noopener noreferrer">
+                      Route plannen
+                    </a>
+                    <button type="button" className="link-button" aria-expanded={showMap} onClick={() => setShowMap(!showMap)}>
+                      {showMap ? 'Kaart verbergen' : 'Kaart tonen'}
+                    </button>
+                  </div>
+                  {!showMap && <small className="map-note">De kaart komt van Google Maps. Google kan daarbij gegevens verzamelen.</small>}
+                </div>
+              </li>
               <li><span aria-hidden="true">✉️</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
               <li><span aria-hidden="true">📞</span><a href={`tel:${PHONE}`}>+31 (0)6 43 59 27 80</a></li>
             </ul>
+            {showMap && (
+              <iframe
+                className="map"
+                title="Kaart: Bizzy Bees, Buitendreef 7 Eindhoven"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=15&output=embed`}
+              />
+            )}
             <div className="hero-cta">
               <a className="btn" href={MAILTO}>Stuur een e-mail</a>
               <a className="btn btn--ghost" href={`tel:${PHONE}`}>Bel ons</a>
             </div>
           </div>
-          {showMap ? (
-            <iframe
-              className="map"
-              title="Kaart: Bizzy Bees, Buitendreef 7 Eindhoven"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=15&output=embed`}
-            />
-          ) : (
-            <div className="map map--consent reveal">
-              <span aria-hidden="true">🗺️</span>
-              <p>De kaart wordt geladen via Google Maps. Google kan daarbij gegevens verzamelen.</p>
-              <div className="hero-cta">
-                <button type="button" className="btn" onClick={() => setShowMap(true)}>Kaart tonen</button>
-                <a
-                  className="btn btn--ghost"
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Route plannen
-                </a>
-              </div>
-            </div>
-          )}
         </section>
       </main>
 

@@ -489,9 +489,7 @@
 
 /* ---------- Contact ---------- */
 .contact {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  max-width: 760px;
 }
 .contact-card {
   background: var(--peach);
@@ -519,30 +517,45 @@
   display: inline-block;
   padding: 0.7rem 0;
 }
-.map {
-  width: 100%;
-  min-height: 360px;
-  border: 0;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.contact-list li:first-child {
+  align-items: flex-start;
+  padding-top: 0.7rem;
 }
-.map--consent {
+.map-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.map-links a,
+.link-button {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 2rem;
-  text-align: center;
-  background: #fff;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--honey-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.map-note {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
   color: var(--ink-soft);
 }
-.map--consent > span {
-  font-size: 3rem;
-}
-.map--consent .hero-cta {
-  justify-content: center;
-  margin-top: 0.5rem;
+.map {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  margin: -0.5rem 0 2rem;
+  border: 0;
+  border-radius: calc(var(--radius) / 2);
+  box-shadow: var(--shadow);
 }
 
 /* ---------- Footer ---------- */
@@ -562,6 +575,7 @@
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  scroll-margin-top: 40px; /* jumps are measured before the 40px slide-up finishes */
 }
 .reveal.is-visible {
   opacity: 1;
@@ -599,8 +613,7 @@
 @media (max-width: 820px) {
   .hero,
   .story,
-  .owner,
-  .contact {
+  .owner {
     grid-template-columns: 1fr;
   }
   .hero-visual {
@@ -610,23 +623,17 @@
   .story--flip .story-media {
     order: 0;
   }
-  .nav {
-    flex-wrap: wrap;
-    row-gap: 0.25rem;
-    padding-bottom: 0.4rem;
-  }
   .nav-logo img {
-    height: 48px;
+    height: 56px;
   }
-  .nav nav {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 0.95rem;
+  /* Phones: one row with logo + Contact; the page is short enough to scroll to the other sections. */
+  .nav nav a:not(.btn) {
+    display: none;
   }
   .bee--owner {
     right: 0;
   }
-  .contact-list a {
+  .contact-list li > a {
     font-size: clamp(0.85rem, 3.6vw, 1rem);
   }
 }

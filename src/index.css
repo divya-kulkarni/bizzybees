@@ -26,11 +26,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 100px;
+  /* No rubber-band bounce: it slides the sticky header off the fixed sky and shows a blue strip above it. */
+  overscroll-behavior-y: none;
 }
 @media (max-width: 820px) {
   html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: 90px;
   }
 }
 
@@ -86,11 +88,6 @@ a {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
   border-radius: 8px;
-}
-
-/* Anchor jumps land below the sticky header. */
-[id] {
-  scroll-margin-top: 7.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
